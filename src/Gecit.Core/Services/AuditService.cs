@@ -45,8 +45,8 @@ public class AuditService(IDbContextFactory<GecitDbContext> dbf, IOptions<GecitO
 
     public static int? FileOrbisType(string type) => type switch
     {
-        AuditTypes.Upload => 3,   // vendor statement: Type=3 upload
-        AuditTypes.Download => 1, // vendor statement: Type=1 download
+        AuditTypes.Upload => 3,   // numeric SIEM event code: 3 = upload
+        AuditTypes.Download => 1, // numeric SIEM event code: 1 = download
         _ => null
     };
 

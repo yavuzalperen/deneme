@@ -185,7 +185,7 @@ public class AuditEvent
     public long Id { get; set; }
     public DateTime Time { get; set; } = DateTime.UtcNow;
     [MaxLength(64)] public string Type { get; set; } = "";
-    /// <summary>FileOrbis-compatible numeric type where defined (3 = upload, 1 = download).</summary>
+    /// <summary>Numeric SIEM event code where defined (3 = upload, 1 = download).</summary>
     public int? FoType { get; set; }
     public Guid? OrganizationId { get; set; }
     public Guid? UserId { get; set; }

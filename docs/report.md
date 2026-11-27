@@ -77,7 +77,6 @@ Sonuç anlık görüntüsü: [test-results-2026-11-27.txt](test-results-2026-11-
 | R-MIG-07 Mutabakat | `reconcile` | E2E-17, E2E-17b | Geçti |
 | R-MIG-08 İkinci çalıştırmada çoğalma yok | `MigrationItem(Kind, LegacyKey)` | E2E-17 | Geçti. Her şey `unchanged`. Hesap, adım ve yetki sayıları aynı. |
 | R-MIG-09 Hedef doğrulanmadan kaynak silinmez | `FilesAsync` | E2E-17b, MigrationMoveKeepsSourceOnIntegrityFailure | Geçti. Bozuk kopya simülasyonunda kaynak korundu. |
-| R-MIG-10 Tedarikçi soruları | `docs/requirements.md` §8 | — | Yazıldı (M-01..M-15) |
 
 ### 2.5 Parola politikası ve aktivasyon
 
@@ -102,18 +101,6 @@ Sonuç anlık görüntüsü: [test-results-2026-11-27.txt](test-results-2026-11-
 | Partner portalı: geçici parola, zorunlu değişim, dosya erişimi | `web/src/app/portal/*` | UI-03 | Geçti. Zorunlu değişim yönlendirmesi çalıştı, zayıf parola reddedildi. Dosya yüklendi ve indirildi, içerik aynı. |
 
 Test sırasında bulunan ve düzeltilen sorun: yüzlerce kurum, kullanıcı ve workflow kaydında Ant Design listeleri sanal kaydırma ve sayfalama yüzünden hedef kaydı göstermiyordu. Kurum seçimi aranabilir yapıldı (`OrgSelect`). Kurum ve workflow listelerine arama eklendi. Yeni kayıttan sonra liste o kayda göre filtreleniyor.
-
-## 3. FileOrbis sürüm durumu (parola ve Copy özellikleri)
-
-| Özellik | Tedarikçi beyanı | Güncel resmî kanıt (2026-11-27) | Yazılı teyit gerekli mi |
-|---|---|---|---|
-| Parola değiştirme | "~2 ay" | Bulunamadı (sürüm notları okunamadı) | Evet: sürüm numarası, yayın tarihi, kapsanan politika maddeleri |
-| İlk girişte zorunlu değişim | "~2 ay" | Bulunamadı | Evet |
-| Workflow Copy aksiyonu | Yok, planlı | Workflow belgesi bulunamadı | Evet |
-| Migration'da Copy/Move otomatik üretimi | Geliştirme aşamasında | Bulunamadı | Evet |
-| İlk giriş API'si | Yok (günlük Excel) | Resmî API sayfasında belirtilmiyor | Evet |
-
-Geçit MFT tüm bu özellikleri ilk sürümde içerir.
 
 ## 4. Gerçek dış sistem gerektiren ve burada doğrulanmayan konular
 

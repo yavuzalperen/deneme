@@ -11,7 +11,7 @@ Geçit MFT, DenizBank için kurum içinde çalışan bir SFTP ve dosya iş akı�
 
 | Belge | İçerik |
 |---|---|
-| [docs/requirements.md](docs/requirements.md) | Kaynaklı gereksinim matrisi, FileOrbis karşılıkları, tedarikçi soruları |
+| [docs/requirements.md](docs/requirements.md) | Kaynaklı gereksinim matrisi, FileOrbis karşılıkları |
 | [docs/spec.md](docs/spec.md) | Ürün ve teknik spesifikasyon, API sözleşmeleri (kapatma, sandbox) |
 | [docs/architecture.md](docs/architecture.md) | Mimari, teknoloji seçimi, bilinen kısıtlar |
 | [docs/report.md](docs/report.md) | Teslim raporu: gereksinim → kod → test → sonuç |

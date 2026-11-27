@@ -272,10 +272,10 @@ TCP bağlantısı → SSH el sıkışması → `password` veya `keyboard-interac
 
 | ID | Varsayım | Gerekçe |
 |---|---|---|
-| V-01 | Düğüm başına 500 eşzamanlı SSH oturumu | 5000+ değeri lisanslı kullanıcı adedidir (teklif). Eşzamanlılık bankadan teyit edilmeli. |
+| V-01 | Düğüm başına 500 eşzamanlı SSH oturumu | Tanımlı kullanıcı sayısı ile eşzamanlılık ayrıdır; eşzamanlılık bankadan teyit edilmeli. |
 | V-02 | Düğüm başına 100 eşzamanlı aktif transfer, tek dosya 2 GB+ | Akış halinde işleme nedeniyle bellek sınırlayıcı değildir. Sınırlayıcı disk ve ağdır. |
 | V-03 | Eski sistemde her eski kimlik tek yeni kullanıcıya eşlenir. Bir kurum birden çok eski kimliğe sahip olabilir. | Kurum bazlı kapsam için gerekli |
-| V-04 | Bankanın kapatma servisi §7 sözleşmesini sağlayacak | Hazır FileOrbis API'si yok (T2) |
+| V-04 | Bankanın kapatma servisi §7 sözleşmesini sağlayacak | R-CUT-03 |
 | V-05 | Saat senkronizasyonu (NTP) ±60 sn | HMAC zaman damgası |
 | V-06 | Partner sayısı yüzler, kullanıcı sayısı binler, workflow kuralı yüzler | Migration aracının hedef ölçeği |
 
@@ -294,5 +294,5 @@ TCP bağlantısı → SSH el sıkışması → `password` veya `keyboard-interac
 | `GET/POST /api/endpoints`, `POST /api/endpoints/{id}/scan-hostkey`, `PUT /api/endpoints/{id}/pin`, `POST /api/endpoints/{id}/push`, `POST /api/endpoints/{id}/pull` | Partner uç noktaları |
 | `POST /api/users/{id}/legacy-identities`, `GET /api/system/host-key`, `GET /api/workflow-actions` | Eski kimlik eşleme, host key yayını, aksiyon kataloğu |
 | `GET /api/audit` | Audit olayları |
-| `GET /api/reports/first-logins?date=` | İlk girişler (FileOrbis'teki Excel raporunun API karşılığı, CSV) |
+| `GET /api/reports/first-logins?date=` | İlk girişler (CSV) |
 | `GET /health` | Sağlık |

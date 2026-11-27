@@ -120,7 +120,7 @@ Kritik benzersiz indeksler:
 
 ## 9. Ölçek varsayımları
 
-Bkz. spec §11 V-01/V-02. Lisans adedi (5000+) ile eşzamanlılık ayrı ele alınmıştır. Oturum başına bellek yaklaşık 200 KB (SSH tamponları ve SFTP paket tamponu) olarak öngörülür. Ölçüm raporda verilmiştir.
+Bkz. spec §11 V-01/V-02. Tanımlı kullanıcı sayısı ile eşzamanlılık ayrı ele alınmıştır. Oturum başına bellek yaklaşık 200 KB (SSH tamponları ve SFTP paket tamponu) olarak öngörülür. Ölçüm raporda verilmiştir.
 
 ## 10. Bilinen kısıtlar (ilk sürüm)
 
