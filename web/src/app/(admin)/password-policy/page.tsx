@@ -24,7 +24,7 @@ export default function PasswordPolicyPage() {
   return (
     <>
       <Typography.Title level={3} style={{ marginTop: 0 }}>Parola politikası</Typography.Title>
-      {data?.isSample && <Alert type="error" showIcon style={{ marginBottom: 16 }} title="Bu bir ÖRNEK TEST PROFİLİDİR. DenizBank parola politikasının gerçek değerleri henüz verilmedi." />}
+      {data?.isSample && <Alert type="error" showIcon style={{ marginBottom: 16 }} title="Bu bir ÖRNEK TEST PROFİLİDİR. Bankanın parola politikasının gerçek değerleri henüz verilmedi." />}
       <Form form={form} layout="vertical" disabled={!editable} onFinish={async (v) => {
         try { await api.put("/api/password-policy", { ...data, ...v }); message.success("Politika kaydedildi"); await reload(); }
         catch (e) { message.error((e as Error).message); }

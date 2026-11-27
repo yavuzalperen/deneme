@@ -1,6 +1,6 @@
 # Geçit MFT — Kaynaklı Gereksinim Matrisi
 
-Belge tarihi: 2026-11-27 · Kapsam: DenizBank kurum içi SFTP + dosya iş akışı ürünü · İşlevsel referans: FileOrbis
+Belge tarihi: 2026-11-27 · Kapsam: Kurum içi SFTP + dosya iş akışı ürünü · İşlevsel referans: FileOrbis
 
 ## 0. Kaynaklar, kanıt seviyeleri ve araştırma kısıtı
 
@@ -19,13 +19,13 @@ Belge tarihi: 2026-11-27 · Kapsam: DenizBank kurum içi SFTP + dosya iş akış
 | S9 | https://www.fileorbis.com/?p=4075 — "Data Governance Manager Platform" | Arama dizini özeti **[D]** | Okuma 2026-11-27 |
 | S10 | https://www.fileorbis.com/sftp-security-best-practices-for-sensitive-enterprise-data/, https://www.fileorbis.com/5-reasons-to-leverage-smart-sftp-for-secure-file-sharing/ | Arama dizini özeti **[D]** | Okuma 2026-11-27 |
 | S12 | https://www.fileorbis.com/enhancing-workplace-productivity-with-fileorbiss-advanced-content-collaboration-features/ | Arama dizini özeti **[D]** | Okuma 2026-11-27 |
-| K | DenizBank'ın bu proje için ilettiği gereksinim metni | Kullanıcı | 2026-11-27 |
+| K | Bankanın bu proje için ilettiği gereksinim metni | Kullanıcı | 2026-11-27 |
 
 **Sürüm araştırması sonucu.** FileOrbis için resmî sürüm notu veya "what's new" sayfası arama dizininde bulunamadı (sorgular: "FileOrbis release notes password policy change password first login", "FileOrbis version 2025 2026 what's new"). Sürüm notlarının Confluence alanında (S3) olması muhtemel. Ancak S3'e erişilemediği için **hiçbir FileOrbis özelliği için yayımlanma sürümü doğrulanamadı**. "Sürüm" sütunundaki tüm FileOrbis değerleri bu yüzden "doğrulanmadı" olarak işaretlendi. Gartner ve G2 gibi üçüncü taraf sayfalar sürüm bilgisi vermiyor.
 
 ## 2. SFTP sunucu ve istemci gereksinimleri
 
-| ID | DenizBank ihtiyacı (K) | FileOrbis karşılığı / modül | Kanıt | FileOrbis sürümü | Geçit MFT davranışı | Kabul testi |
+| ID | Banka ihtiyacı (K) | FileOrbis karşılığı / modül | Kanıt | FileOrbis sürümü | Geçit MFT davranışı | Kabul testi |
 |---|---|---|---|---|---|---|
 | R-SFTP-01 | Partnerlerin bankaya bağlandığı SFTP sunucusu | Smart SFTP / FTP-SFTP Add-On | S1, S2 [D] | Doğrulanmadı | SSH-2 + SFTP v3 sunucusu (port 2222). Sanal kullanıcılar, işletim sistemi hesabı yok. | E2E-01 |
 | R-SFTP-02 | Bankanın partnerlere bağlandığı SFTP istemcisi | S1: "inbound and outbound SFTP traffic" | S1 [D]. Uzak bağlantı tanımı ayrıntısı bulunamadı. | Doğrulanmadı | Partner uç noktası tanımı (host, port, kullanıcı, parola/anahtar, sabitlenmiş host key) ve push/pull işleri | E2E-02 |
@@ -43,7 +43,7 @@ Belge tarihi: 2026-11-27 · Kapsam: DenizBank kurum içi SFTP + dosya iş akış
 
 ## 3. Workflow gereksinimleri
 
-| ID | DenizBank ihtiyacı | FileOrbis karşılığı | Kanıt | Sürüm | Geçit MFT davranışı | Kabul testi |
+| ID | Banka ihtiyacı | FileOrbis karşılığı | Kanıt | Sürüm | Geçit MFT davranışı | Kabul testi |
 |---|---|---|---|---|---|---|
 | R-WF-01 | Yönetici adımları yapılandırabilsin ve sıralayabilsin | Workflow Add-On | — | Doğrulanmadı | Workflow tanımı (tetikleyici: kurum + klasör + dosya deseni) ve sıralı adım listesi. Yönetim ekranında yukarı/aşağı sıralama. | E2E-14, UI |
 | R-WF-02 | Her adımın sonucu görülebilsin | Kanıt yok | — | — | `WorkflowRun` ve `WorkflowStepRun` (durum, başlangıç/bitiş, girdi/çıktı yolu, hash, hata) | E2E-14 |
@@ -78,7 +78,7 @@ Belge tarihi: 2026-11-27 · Kapsam: DenizBank kurum içi SFTP + dosya iş akış
 
 ## 4. İlk başarılı girişte eski SFTP erişiminin kapatılması (cutover)
 
-| ID | DenizBank ihtiyacı | FileOrbis karşılığı | Kanıt | Sürüm | Geçit MFT davranışı | Kabul testi |
+| ID | Banka ihtiyacı | FileOrbis karşılığı | Kanıt | Sürüm | Geçit MFT davranışı | Kabul testi |
 |---|---|---|---|---|---|---|
 | R-CUT-01 | İlk **başarılı kimlik doğrulamada** kalıcı geçiş kaydı (kurum, kullanıcı, kanal, zaman, benzersiz işlem kimliği) | Resmî belgede bulunamadı | — | — | Kimlik doğrulama başarılı olduğu anda `CutoverRecords` tablosuna aynı transaction içinde yazılır. `CutoverId` GUID'dir. Kapsam anahtarı (`ScopeType`, `ScopeKey`) üzerinde benzersiz indeks vardır. | E2E-06 |
 | R-CUT-02 | Başarısız girişte geçiş başlamaz | — | K | — | Kayıt yalnızca başarılı kimlik doğrulamadan sonra açılır | E2E-10 |
@@ -92,7 +92,7 @@ Belge tarihi: 2026-11-27 · Kapsam: DenizBank kurum içi SFTP + dosya iş akış
 
 ## 5. Migration otomasyonu
 
-| ID | DenizBank ihtiyacı | FileOrbis karşılığı | Kanıt | Sürüm | Geçit MFT davranışı | Kabul testi |
+| ID | Banka ihtiyacı | FileOrbis karşılığı | Kanıt | Sürüm | Geçit MFT davranışı | Kabul testi |
 |---|---|---|---|---|---|---|
 | R-MIG-01 | Eski sistem dışa aktarımını okuma | — | — | — | `samples/legacy-export/` biçimi: `accounts.csv`, `keys.csv`, `permissions.csv`, `jobs.csv`, `files/` | E2E-17 |
 | R-MIG-02 | Önizleme | Kanıt yok | — | — | `gecit-migrate preview`: oluşturulacak, güncellenecek, atlanacak ve hatalı kayıtlar. DB'ye yazmaz. | E2E-17 |
@@ -139,4 +139,4 @@ Belge tarihi: 2026-11-27 · Kapsam: DenizBank kurum içi SFTP + dosya iş akış
 | ID | Konu | Durum |
 |---|---|---|
 | A-01 | FileOrbis resmî sayfaları ve Confluence dokümanları bu ortamdan doğrudan okunamadı. [D] işaretli maddeler doğrudan okumayla doğrulanmalı. S4'teki SIEM olay kodu tablosu görülmedi. Type=1/Type=3 değerleri yalnızca T2'ye dayanıyor. | Açık |
-| A-08 | DenizBank gerçek parola politikası değerleri | Bankadan bekleniyor |
+| A-08 | Bankanın gerçek parola politikası değerleri | Bankadan bekleniyor |

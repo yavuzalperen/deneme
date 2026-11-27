@@ -4,7 +4,7 @@ Sürüm: 1.0 (ilk çalışan sürüm) · Tarih: 2026-11-27 · Gereksinim kaynağ
 
 ## 1. Ürün özeti
 
-Geçit MFT, DenizBank'ın kurum içinde çalışan bağımsız bir yönetilen dosya transferi (MFT) ürünüdür. İşlevsel referans FileOrbis Smart SFTP ve Workflow'dur. Kod ve arayüz özgündür. Ürün altı bileşenden oluşur:
+Geçit MFT, kurum içinde çalışan bağımsız bir yönetilen dosya transferi (MFT) ürünüdür. İşlevsel referans FileOrbis Smart SFTP ve Workflow'dur. Kod ve arayüz özgündür. Ürün altı bileşenden oluşur:
 
 1. **SFTP sunucusu.** Partnerler bankaya bağlanır (gelen).
 2. **SFTP istemcisi.** Banka partnere bağlanır (giden). Host key sabitlenir.
