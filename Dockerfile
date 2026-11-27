@@ -34,3 +34,20 @@ RUN chmod +x /usr/local/bin/*.sh
 ENV ASPNETCORE_URLS=http://0.0.0.0:5080 Closer__StateFile=/data/closures.json
 EXPOSE 2223 2224 5080
 ENTRYPOINT ["/usr/local/bin/legacy-entrypoint.sh"]
+
+# Web UI: Next.js + Ant Design (standalone output). GECIT_API_URL points at the gecit service.
+FROM node:22-alpine AS web-build
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY web/ ./
+ENV NEXT_TELEMETRY_DISABLED=1 GECIT_API_URL=http://gecit:8080
+RUN npx next build
+
+FROM node:22-alpine AS web
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
+COPY --from=web-build /web/.next/standalone ./
+COPY --from=web-build /web/.next/static ./.next/static
+EXPOSE 3000
+CMD ["node", "server.js"]

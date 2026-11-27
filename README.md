@@ -20,6 +20,7 @@ Geçit MFT, DenizBank için kurum içinde çalışan bir SFTP ve dosya iş akı�
 
 - Linux. Eski ve partner SFTP sunucuları gerçek OpenSSH ve işletim sistemi hesapları kullandığı için `root` gerekir.
 - .NET 10 SDK.
+- Node.js 22 (web arayüzü için; `npm ci` ilk çalıştırmada bağımlılıkları kurar).
 - `openssh-server`, `openssh-client`, `sshpass`, `expect`, `python3`, `curl`.
 - SQL Server 2022/2025. Şu üç yoldan biri yeterlidir:
   - yerel kurulum (`mssql-server`),
@@ -46,7 +47,8 @@ Bu komut sırasıyla şunları yapar:
 
 | Bileşen | Adres |
 |---|---|
-| Geçit MFT HTTP: yönetim (`/admin/`), portal (`/portal/`), API | http://127.0.0.1:8080 |
+| Web arayüzü: Next.js + Ant Design. Yönetim (`/`), partner portalı (`/portal`) | http://127.0.0.1:3000 |
+| Geçit MFT REST API | http://127.0.0.1:8080/api |
 | Geçit MFT SFTP | `sftp -P 2222 <kullanıcı>@127.0.0.1` |
 | Eski SFTP sistemi (OpenSSH) | :2223 |
 | Partner SFTP sunucusu (OpenSSH, giden transfer testleri için) | :2224 |
@@ -75,6 +77,8 @@ Docker kullanılabilen bir makinede alternatif olarak `cp .env.example .env` ile
 ```bash
 docker compose up --build
 ```
+
+Bu komut `web` servisini de (Next.js standalone, :3000) ayağa kaldırır.
 
 Not: Docker Compose dosyaları bu geliştirme ortamında Docker daemon olmadığı için **çalıştırılarak doğrulanmadı**. Uçtan uca test paketi yerel kip (`./run.sh up`) için yazıldı.
 
@@ -106,13 +110,19 @@ sudo e2e/run-all.sh e2e/tests/30-cutover.sh
 | `e2e/tests/60-migration.sh` | E2E-17 önizleme, içe aktarım, 150 işten otomatik adım üretimi, hata raporu, mutabakat, tekrar çalıştırma, Move kipi |
 | `e2e/tests/90-logs.sh` | E2E-19 loglarda ve audit'te parola bulunmadığının kontrolü, SIEM alanları |
 
-Sonuçlar `e2e/out/results.txt` dosyasına yazılır.
+`e2e/ui/ui-test.cjs` dosyası web arayüzünü Playwright (Chromium) ile test eder. Testin kapsamı: yönetim girişi, 11 sayfa, arayüzden kurum, kullanıcı, yetki ve geçici parola oluşturma, portalda zorunlu parola değişimi, dosya yükleme ve indirme, transfer arama, workflow adımlarını sıralama ve kaydetme, konsol hataları. Yalnızca bu testi çalıştırmak için:
+
+```bash
+sudo ./run.sh ui-test
+```
+
+Sonuçlar `e2e/out/results.txt` dosyasına, ekran görüntüleri `e2e/out/ui/` klasörüne yazılır.
 
 ## Örnek kullanım
 
 ### Partner kullanıcısını aktive etme (yalnızca standart OpenSSH)
 
-Yönetim ekranında kurum ve kullanıcı oluşturun, ardından **Geçici parola**'ya basın. Parola e-posta veya SMS ile gider. Geliştirme ortamında ileti `data/gecit/outbox/` klasörüne yazılır. Kullanıcı ilk bağlantıda geçici parolayı ve yeni parolayı girer:
+Yönetim ekranında (http://127.0.0.1:3000) kurum ve kullanıcı oluşturun, ardından **Geçici parola**'ya basın. Parola e-posta veya SMS ile gider. Geliştirme ortamında ileti `data/gecit/outbox/` klasörüne yazılır. Kullanıcı ilk bağlantıda geçici parolayı ve yeni parolayı girer:
 
 ```bash
 sftp -P 2222 kullanici@127.0.0.1
@@ -155,10 +165,11 @@ Raporlar `reports/` klasörüne yazılır.
 
 ```
 src/Gecit.Core        varlıklar, EF Core (SQL Server), kimlik, parola, cutover, workflow, migration servisleri
-src/Gecit.Server      SSH/SFTP sunucusu, giden SFTP istemcisi, REST API, /admin ve /portal arayüzleri, işçiler
+src/Gecit.Server      SSH/SFTP sunucusu, giden SFTP istemcisi, REST API, işçiler
+web/                  Next.js 16 + Ant Design 6 web arayüzü (yönetim ekranları ve partner portalı)
 src/Gecit.Migrate     gecit-migrate komut satırı aracı
 tools/                LegacyCloser (bankanın kapatma servisi için örnek uygulama), FakeSandbox (test tarama servisi)
 tests/Gecit.Tests     xUnit birim ve SQL Server entegrasyon testleri
-e2e/                  OpenSSH istemcili uçtan uca senaryolar
+e2e/                  OpenSSH istemcili uçtan uca senaryolar, e2e/ui: Playwright arayüz testi
 samples/legacy-export örnek eski sistem dışa aktarımı (bilerek hatalı kayıtlar içerir)
 ```

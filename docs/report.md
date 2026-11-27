@@ -7,6 +7,7 @@ Tarih: 2026-11-27 · Ortam: Ubuntu 24.04 container, .NET SDK 10.0.115, SQL Serve
 | Kalem | Sonuç |
 |---|---|
 | Uçtan uca senaryolar (OpenSSH `sftp`/`ssh`, iki ayrı SFTP sunucusu) | **112 kontrol geçti, 0 başarısız** (21 senaryo: E2E-01..E2E-20 ve E2E-17b), temiz `data/` ile `./run.sh up && ./run.sh test` |
+| Web arayüzü (Next.js + Ant Design) Playwright testi | **19 kontrol geçti, 0 başarısız** (UI-01..UI-06), konsol hatası ve antd uyarısı yok |
 | xUnit birim ve SQL Server entegrasyon testleri | **47 geçti, 0 başarısız** (SQL Server entegrasyon testleri dahil) |
 | Tek komutla ortam | `./run.sh up` temiz `data/` klasöründen çalıştırıldı ve tüm bileşenler ayağa kalktı |
 | Araştırma kısıtı | FileOrbis web sitesi ve Confluence dokümanları bu ortamdan doğrudan okunamadı (kurumsal ağ politikası). Arama dizini özetleri kullanıldı (requirements §0, A-01). |
@@ -90,6 +91,18 @@ Sonuç anlık görüntüsü: [test-results-2026-11-27.txt](test-results-2026-11-
 | R-PWD-11 Loglarda parola yok | Loglama tasarımı | E2E-19 | Geçti. Suitte kullanılan 28 farklı parola ve geçici parola 8 log ve audit dosyasında arandı, hiçbiri bulunamadı. |
 | R-PWD-12 Örnek profil işaretli | `PasswordPolicyService.SampleProfile`, UI bandı | E2E-11, PasswordPolicyTests | Geçti |
 
+### 2.6 Web arayüzü (Next.js 16 + Ant Design 6)
+
+| Gereksinim | Kod | Test | Sonuç |
+|---|---|---|---|
+| Yönetim ekranları (kurum, kullanıcı, servis hesabı, SSH anahtarı, yetki) | `web/src/app/(admin)/organizations`, `users`, `permissions` | UI-01, UI-02 | Geçti. Kurum, kullanıcı, yetki ve geçici parola arayüzden oluşturuldu. Parola arayüzde gösterilmedi. |
+| Operasyon: transfer arama | `web/src/app/(admin)/transfers` | UI-04 | Geçti. Portal yüklemesi ve indirmesi kurum, dosya ve yön filtreleriyle bulundu. |
+| Workflow yapılandırma, sıralama ve adım sonuçları | `web/src/components/WorkflowEditor.tsx`, `(admin)/workflows`, `(admin)/runs`, `(admin)/runs/[id]` | UI-05 | Geçti. Adımlar eklendi, silindi ve sıralandı. Move sonrası Copy uyarısı görüntülendi, kayıtta sıra korundu. |
+| Geçiş kayıtları, parola politikası (örnek profil bandı), partner uç noktaları, audit | `(admin)/cutovers`, `password-policy`, `endpoints`, `audit` | UI-01 | Geçti. Sayfalar açıldı, örnek profil uyarısı göründü. |
+| Partner portalı: geçici parola, zorunlu değişim, dosya erişimi | `web/src/app/portal/*` | UI-03 | Geçti. Zorunlu değişim yönlendirmesi çalıştı, zayıf parola reddedildi. Dosya yüklendi ve indirildi, içerik aynı. |
+
+Test sırasında bulunan ve düzeltilen sorun: yüzlerce kurum, kullanıcı ve workflow kaydında Ant Design listeleri sanal kaydırma ve sayfalama yüzünden hedef kaydı göstermiyordu. Kurum seçimi aranabilir yapıldı (`OrgSelect`). Kurum ve workflow listelerine arama eklendi. Yeni kayıttan sonra liste o kayda göre filtreleniyor.
+
 ## 3. FileOrbis sürüm durumu (parola ve Copy özellikleri)
 
 | Özellik | Tedarikçi beyanı | Güncel resmî kanıt (2026-11-27) | Yazılı teyit gerekli mi |
@@ -111,7 +124,7 @@ Geçit MFT tüm bu özellikleri ilk sürümde içerir.
 | E-posta ve SMS sağlayıcısı | Geçici parola `INotificationSender` üzerinden geliştirme outbox'ına yazıldı (izin 0700, loglara yazılmıyor). | Banka SMTP relay ve SMS ağ geçidi bağdaştırıcıları |
 | SIEM | RFC 5424 syslog üretimi kodda var. JSON satır akışı test edildi. | Gerçek SIEM toplayıcısına UDP/TCP gönderim ve ayrıştırma kuralı |
 | AD/LDAP, MFA | Kapsam dışı | — |
-| Docker Compose | Dosyalar yazıldı. Bu ortamda Docker daemon olmadığı için **çalıştırılmadı**. | Docker bulunan makinede `docker compose up --build` |
+| Docker Compose (web imajı dahil) | Dosyalar yazıldı. Bu ortamda Docker daemon olmadığı için **çalıştırılmadı**. | Docker bulunan makinede `docker compose up --build` |
 | Kapasite (V-01, V-02) | Tek oturumda 512 MB akış ölçüldü. Eşzamanlı 500 oturum ve 100 transfer yük testi **yapılmadı**. | Hedef donanımda yük testi |
 
 ## 5. Bilinen kısıtlar

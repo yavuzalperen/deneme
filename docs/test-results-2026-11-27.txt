@@ -1,6 +1,6 @@
-PASS E2E-01: Yükleme: sunucu SHA-256 = yerel SHA-256 (6b6e4de889d85dc2cf92aba89f1cc44ba156bcc9f50867656d9160e6248dd69f)
+PASS E2E-01: Yükleme: sunucu SHA-256 = yerel SHA-256 (67db130fcc7147e2dca4f4da114e77ec8199fb622e2a1cfd36b5002825ef9f2d)
 PASS E2E-01: İndirme: geri alınan dosya ve sunucu indirme hash'i aynı
-PASS E2E-01: 512 MB yükle+indir 21s; sunucu RSS önce 177 MB, tepe 202 MB (dosya belleğe alınmadı)
+PASS E2E-01: 512 MB yükle+indir 22s; sunucu RSS önce 246 MB, tepe 247 MB (dosya belleğe alınmadı)
 PASS E2E-03: Başka kurumun dosyasına ../ ve mutlak yol ile erişilemedi
 PASS E2E-03: Kök listesinde başka kurum görünmüyor
 PASS E2E-03: Yalnızca List/Read yetkili kullanıcı yükleme yapamadı
@@ -9,10 +9,10 @@ PASS E2E-04: İstemci yükleme ortasında öldürüldü → transfer Incomplete 
 PASS E2E-04: Hedef klasörde yarım dosya yok
 PASS E2E-04: Hazırlık alanı temizlendi
 PASS E2E-04: SFTP listesinde görünmüyor
-PASS E2E-20: Filtre (kurum+dosya+yön+zaman+sonuç) tek kaydı buldu: GAMA78465 /inbox/secret.txt gama.ops78465 Success
+PASS E2E-20: Filtre (kurum+dosya+yön+zaman+sonuç) tek kaydı buldu: GAMA80363 /inbox/secret.txt gama.ops80363 Success
 PASS E2E-20: Sonuç filtresi (Incomplete) çalışıyor
 PASS E2E-02: Host key taraması partner sunucusunun parmak izini verdi (SHA256:GBu4KfXHwt12R5uoMT3MH1RXOenk7fEl1koUcsv0u7E); pin yönetici tarafından ayrı onaylanır
-PASS E2E-02: Push: partner tarafındaki dosya SHA-256 = kaynak (ef6cfbfb3d2de92c3ab7c720333cf4fffd5e6915b11db0caaa213010ae31484c), geri okuma doğrulandı
+PASS E2E-02: Push: partner tarafındaki dosya SHA-256 = kaynak (52b2d53c4ddb96266a18b878f54d67261414f267e1903809e512a387b9f1dc91), geri okuma doğrulandı
 PASS E2E-02: Uzakta geçici .gecit-part kalmadı (atomik yeniden adlandırma)
 PASS E2E-02: Pull: partner dosyası alındı, hash eşleşti
 PASS E2E-02: Transfer kayıtları: giden (Outbound) ve gelen (Inbound) sftp-client
@@ -23,16 +23,16 @@ PASS E2E-06: A'nın eski sistemdeki açık oturumu çalışıyor (geçiş önces
 PASS E2E-06: B'nin eski sistemdeki açık oturumu çalışıyor
 PASS E2E-06: A yeni sisteme ilk kez bağlandı (SFTP keyboard-interactive, yalnızca giriş; put/get yok)
 PASS E2E-06: A'nın hiç transfer kaydı yok (dosya yüklemedi/indirmedi)
-PASS E2E-06: Geçiş otomatik tetiklendi ve tamamlandı: sftp kanal, tetik 2026-11-27T11:21:45.3195661, tamamlanma 2026-11-27T11:21:47.1376557
-PASS E2E-06: Kapatma isteği yalnızca A'nın eski kimliğini içeriyor: ["acme_a78465"]
+PASS E2E-06: Geçiş otomatik tetiklendi ve tamamlandı: sftp kanal, tetik 2026-11-27T11:53:25.0625367, tamamlanma 2026-11-27T11:53:27.3783463
+PASS E2E-06: Kapatma isteği yalnızca A'nın eski kimliğini içeriyor: ["acme_a80363"]
 PASS E2E-06: Yeni sistemde A'nın ilk dosya işlemine izin verildi
-PASS E2E-06: Sıralama: eski sistem kapatma doğrulaması (2026-11-27T11:21:47.1376557) < yeni sistemdeki ilk dosya işlemi (2026-11-27T11:21:47.9007612)
+PASS E2E-06: Sıralama: eski sistem kapatma doğrulaması (2026-11-27T11:53:27.3783463) < yeni sistemdeki ilk dosya işlemi (2026-11-27T11:53:28.1898761)
 PASS E2E-06: A'nın eski açık oturumu sonlandırıldı; dosya işlemi yapamadı (after-a.txt yok)
 PASS E2E-06: A'nın eski sisteme yeni bağlantı denemesi reddedildi: Permission denied, please try again. 
 PASS E2E-06: B'nin eski açık oturumu çalışmaya devam ediyor
 PASS E2E-06: B eski sisteme yeni bağlantı açabiliyor
 PASS E2E-06: B için geçiş kaydı yok
-PASS E2E-07: Kurum kapsamı: kapatma isteği insan + servis hesabını içeriyor ["beta_svc78465", "beta_x78465"]
+PASS E2E-07: Kurum kapsamı: kapatma isteği insan + servis hesabını içeriyor ["beta_svc80363", "beta_x80363"]
 PASS E2E-07: Kurumdaki insan ve servis hesabının eski açık oturumları sonlandı; dosya yükleyemediler
 PASS E2E-07: Servis hesabının eski sisteme yeni bağlantısı reddedildi
 PASS E2E-07: Servis hesabı (SSH anahtarı) aynı kurum kaydıyla yeni sistemde dosya yükledi
@@ -52,7 +52,7 @@ PASS E2E-10: İlk başarılı girişte geçiş başladı ve tamamlandı
 PASS E2E-18: Yeniden başlatma sonrası kayıt DB'de beklemede (ClosureRequested)
 PASS E2E-18: Yeni süreç aynı closureId ile devam etti: 1 kayıt, 1 kapatma, applyCount=1
 PASS E2E-11: Etkin politika örnek test profili olarak işaretli: TEST-PROFILI (ORNEK - BANKA DEGERI DEGIL)
-PASS E2E-11: Geçici parola API yanıtında yok (yalnızca kanal ve süre): {"sentVia":"sms","expiresAt":"2026-11-28T11:23:33.7459901Z"}
+PASS E2E-11: Geçici parola API yanıtında yok (yalnızca kanal ve süre): {"sentVia":"sms","expiresAt":"2026-11-28T11:55:15.6322324Z"}
 PASS E2E-11: Geçici parola SMS kanalıyla iletildi (dev outbox), uzunluk 16
 PASS E2E-11: Geçici parolayla 'password' yöntemiyle girişte dosya erişimi yok (ls/put reddedildi)
 PASS E2E-11: Red nedeni audit'te: PasswordChangeRequired
@@ -96,8 +96,8 @@ PASS E2E-16: Arşivde tek dosya, defterde 2 teslimat, işleme klasöründe dosya
 PASS E2E-16: Tamamlanmış akışın operatörce yeniden çalıştırılması yeni teslimat üretmedi
 PASS E2E-16: Aynı içerik aynı yola tekrar yüklendi → yeni run açılmadı (idempotency anahtarı)
 PASS E2E-17: Önizleme veritabanına yazmadı
-PASS E2E-17: Kurum eşlemesi: LEG78465-ORG-01→ACMEMIG78465 (PerUser), LEG78465-ORG-02→BETAMIG78465 (PerOrganization)
-PASS E2E-17: Kimlik eşlemesi: m78465_ali→ali.acmemig78465 vb.; tümü PendingActivation
+PASS E2E-17: Kurum eşlemesi: LEG80363-ORG-01→ACMEMIG80363 (PerUser), LEG80363-ORG-02→BETAMIG80363 (PerOrganization)
+PASS E2E-17: Kimlik eşlemesi: m80363_ali→ali.acmemig80363 vb.; tümü PendingActivation
 PASS E2E-17: Eski kimlik eşlemeleri (cutover kapsamı için) oluşturuldu
 PASS E2E-17: SSH public key'ler içe aktarıldı (ECDSA-384 + RSA-3072)
 PASS E2E-17: Manifestten 50 workflow / 200 adım üretildi (Copy=100, Move=50, +SandboxScan); operatör adım girmedi
@@ -107,7 +107,26 @@ PASS E2E-17: Mutabakat: RECONCILE account: OK=5 SOURCE-REJECTED=2 RECONCILE ssh-
 PASS E2E-17: Aynı manifest ikinci kez: tüm kayıtlar 'unchanged'; hesap/adım/yetki sayıları aynı (3 200 4)
 PASS E2E-17b: Move: hedef hash doğrulandı, ardından kaynak silindi
 PASS E2E-17b: Mutabakat taşınan dosyayı defterden doğruladı (OK, kaynak taşındı)
-PASS E2E-19: 28 farklı parola/geçici parola, 8 log/audit dosyasında arandı: hiçbiri bulunmadı
+PASS E2E-19: 28 farklı parola/geçici parola, 11 log/audit dosyasında arandı: hiçbiri bulunmadı
 PASS E2E-19: SIEM JSON akışında FileOrbis uyumlu foType (3=upload, 1=download) mevcut
 PASS E2E-19: Giriş ve geçiş olayları SIEM akışında (dosya olayına gerek yok)
-Passed!  - Failed:     0, Passed:    47, Skipped:     0, Total:    47, Duration: 8 s - Gecit.Tests.dll (net10.0)
+PASS UI-01: Oturumsuz erişim /login sayfasına yönlendirildi
+PASS UI-01: Giriş sonrası istenen sayfaya (/users) dönüldü
+PASS UI-01: 11 yönetim sayfası açıldı, konsol hatası yok
+PASS UI-01: Örnek parola profili uyarı bandı görünüyor
+PASS UI-02: Kurum UIT574540 arayüzden oluşturuldu
+PASS UI-02: Kullanıcı PendingActivation durumunda oluşturuldu
+PASS UI-02: Kurum geneli / için List+Read+Write yetkisi arayüzden verildi
+PASS UI-02: Geçici parola gönderildi; parola arayüzde gösterilmedi
+PASS UI-03: Geçici parolayla giriş zorunlu parola değişimi sayfasına yönlendirdi
+PASS UI-03: Parola değişmeden dosya sayfasına erişim yine değişim sayfasına yönlendi
+PASS UI-03: Zayıf parola politika mesajıyla reddedildi: Parola en az 12 karakter olmalı. En az bir büyük harf gerekli. En az bir rakam g
+PASS UI-03: Parola değişti; dosya listesi açıldı
+PASS UI-03: Dosya portaldan yüklendi ve listede göründü
+PASS UI-03: İndirilen dosya yüklenenle aynı
+PASS UI-04: Yükleme (Inbound) ve indirme (Outbound) kayıtları web kanalıyla, Success olarak bulundu
+PASS UI-05: Move'dan sonra Copy uyarısı gösterildi
+PASS UI-05: Workflow kaydedildi, adım sırası: 1. SandboxScan → 2. Copy → 3. Move
+PASS UI-05: Düzenleme sayfası kaydedilen tanımı yükledi
+PASS UI-06: Tüm akışta sayfa/konsol hatası yok, antd uyarısı yok
+Passed!  - Failed:     0, Passed:    47, Skipped:     0, Total:    47, Duration: 7 s - Gecit.Tests.dll (net10.0)

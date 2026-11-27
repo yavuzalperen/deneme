@@ -13,7 +13,7 @@ Geçit MFT, DenizBank'ın kurum içinde çalışan bağımsız bir yönetilen do
 5. **Kimlik ve parola politikası.** Yapılandırılabilir politika, süreli ve tek kullanımlık geçici parola, ilk girişte zorunlu değişim, servis hesabı aktivasyonu.
 6. **Migration aracı (`gecit-migrate`).** Eski sistem dışa aktarımından önizleme, eşleme, içe aktarım, Copy/Move kuralı üretimi, hata raporu ve mutabakat.
 
-Yönetim ekranı (`/admin`) operasyon ve güvenlik yöneticileri içindir. Partner portalı (`/portal`) web kanalıyla giriş yapan insan kullanıcılar içindir.
+Web arayüzü Next.js ve Ant Design ile ayrı bir uygulamadır (`web/`). Yönetim ekranları (`/`, `/organizations`, `/users` …) operasyon ve güvenlik yöneticileri içindir. Partner portalı (`/portal/login`, `/portal/change-password`, `/portal/files`) web kanalıyla giriş yapan insan kullanıcılar içindir.
 
 ## 2. Roller
 
@@ -248,7 +248,7 @@ TCP bağlantısı → SSH el sıkışması → `password` veya `keyboard-interac
 
 ### 9.2 Web
 
-`POST /portal/api/login` → başarılı → `OnAuthenticated(channel="web")` → `MustChangePassword` ise `/portal/change-password` → dosya API'leri `FileAccessGate` arkasında.
+`/portal/login` sayfası → `POST /portal/api/login` → başarılı → `OnAuthenticated(channel="web")` → `MustChangePassword` ise `/portal/change-password?forced=1` → `/portal/files` (dosya API'leri `FileAccessGate` arkasında; geçiş bekliyorsa 423 ve "dosya erişimi henüz açılmadı" ekranı).
 
 ### 9.3 Geçici parolalı SFTP kullanıcısı
 

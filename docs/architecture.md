@@ -11,7 +11,8 @@ Tarih: 2026-11-27 · İlgili: [spec.md](spec.md), [requirements.md](requirements
 | SSH taşıma katmanı (sunucu) | `Microsoft.DevTunnels.Ssh` 3.12 (MIT, Microsoft) | Microsoft Dev Tunnels ve Visual Studio Codespaces'te üretimde kullanılan, sunucu tarafını destekleyen, bakımı süren olgun bir SSH-2 uygulaması. Anahtar değişimi, şifreleme, MAC, `password`, `publickey` ve `keyboard-interactive` bu kitaplıktadır. |
 | SFTP protokolü (sunucu) | Geçit içinde SFTP v3 alt sistemi (`Gecit.Server/Sftp`) | Kitaplık SFTP alt sistemini içermez. Dosya erişim kapısı, hazırlık alanı, artımlı hash ve audit gereksinimleri protokol katmanında tam kontrol gerektirir. Uygulama `draft-ietf-secsh-filexfer-02`'yi izler. OpenSSH 9.6 `sftp` istemcisiyle test edildi. |
 | SFTP istemcisi (giden) | `SSH.NET` 2025.x (Renci, MIT) | .NET'teki en yaygın ve olgun SFTP istemcisi. `HostKeyReceived` olayıyla parmak izi sabitleme yapılır. |
-| Web / API | ASP.NET Core 10 minimal API, cookie kimlik doğrulama, statik SPA (vanilla JS) | Ek ön uç derlemesi gerekmez. Kurum içi kurulum kolaydır. |
+| API | ASP.NET Core 10 minimal API, cookie kimlik doğrulama (HttpOnly, SameSite=Strict), CSRF başlığı | — |
+| Web arayüzü | Next.js 16 (App Router, TypeScript), React 19, Ant Design 6 (tr_TR yerelleştirme) | Banka talebi (2026-11-27). Next.js `/api/*` ve `/portal/api/*` isteklerini aynı origin üzerinden backend'e yönlendirir (rewrite). Böylece backend'in cookie ve CSRF modeli değişmez, CORS açılmaz. |
 | Parola hash | PBKDF2-HMAC-SHA512 (`Rfc2898DeriveBytes.Pbkdf2`) | FIPS uyumlu yerleşik API |
 | Sırların korunması | ASP.NET Data Protection (partner parolaları) | Üretimde HSM veya Key Vault ile anahtar halkası korunur |
 | Log | `Microsoft.Extensions.Logging` + JSON konsol + syslog (RFC 5424) audit | SIEM |
@@ -50,7 +51,8 @@ Tarih: 2026-11-27 · İlgili: [spec.md](spec.md), [requirements.md](requirements
 | Proje | Sorumluluk |
 |---|---|
 | `src/Gecit.Core` | Varlıklar, `GecitDbContext`, servisler (`AuthService`, `PasswordPolicyService`, `CutoverService`, `WorkflowEngine` ve aksiyonlar, `VirtualFileSystem`, `AuditService`, `TransferService`, `MigrationService`) |
-| `src/Gecit.Server` | Barındırıcı: SFTP sunucusu (`SftpHost`, `SftpSubsystem`), REST API, `/admin` ve `/portal` SPA, arka plan işçileri (`CutoverWorker`, `WorkflowWorker`), giden SFTP (`OutboundSftpClient`) |
+| `src/Gecit.Server` | Barındırıcı: SFTP sunucusu (`SftpHost`, `SftpSubsystem`), REST API, arka plan işçileri (`CutoverWorker`, `WorkflowWorker`), giden SFTP (`OutboundSftpClient`) |
+| `web/` | Next.js + Ant Design arayüzü. Yönetim sayfaları: `/`, `/organizations`, `/users`, `/permissions`, `/transfers`, `/workflows`, `/workflows/new`, `/workflows/[id]`, `/runs`, `/runs/[id]`, `/cutovers`, `/password-policy`, `/endpoints`, `/audit`. Portal: `/portal/login`, `/portal/change-password`, `/portal/files`. Yetki kararları backend'de verilir. Arayüz yalnızca rol bazlı gösterim yapar. |
 | `src/Gecit.Migrate` | `gecit-migrate` komut satırı aracı (preview / import / reconcile) |
 | `tools/Gecit.LegacyCloser` | Bankanın kapatma servisi için **örnek uygulama**. OpenSSH tabanlı eski sistemi `DenyGroups` ve süreç sonlandırma ile kapatır. |
 | `tools/Gecit.FakeSandbox` | Tarama sözleşmesinin **test** uygulaması. EICAR ⇒ malicious. Kontrol uç noktasıyla kapalı, timeout ve error kiplerine alınabilir. |
@@ -112,7 +114,7 @@ Kritik benzersiz indeksler:
 
 ## 8. Dağıtım
 
-- **Yerel (tek komut):** `./run.sh up`. SQL Server (yerel kurulum varsa doğrudan, yoksa docker), eski SFTP sistemi (OpenSSH sshd, 2223), LegacyCloser (5080), FakeSandbox (5090) ve Gecit.Server (SFTP 2222, HTTP 8080) başlatılır.
+- **Yerel (tek komut):** `./run.sh up`. SQL Server (yerel kurulum varsa doğrudan, yoksa docker), eski SFTP sistemi (OpenSSH sshd, 2223), LegacyCloser (5080), FakeSandbox (5090), Gecit.Server (SFTP 2222, API 8080) ve web arayüzü (Next.js, 3000) başlatılır.
 - **Docker Compose:** `docker compose up --build`. `mssql`, `legacy-sftp` (sshd ve closer aynı konteynerde), `sandbox` ve `gecit` servislerini içerir.
 - **Üretim önerisi:** iki veya daha fazla Gecit düğümü (TCP yük dengeleyici, aynı host key), paylaşımlı depolama (NFS/SMB), SQL Server Always On. Cutover ve workflow işçileri DB kiralama ile çok düğüm güvenlidir.
 
@@ -129,5 +131,6 @@ Bkz. spec §11 V-01/V-02. Lisans adedi (5000+) ile eşzamanlılık ayrı ele al�
 | Şema `EnsureCreated` ile oluşturuluyor | Sürümler arası şema değişikliği için EF Core migration betikleri henüz yok | İkinci sürümde `dotnet ef migrations` ve DBA onaylı SQL betikleri |
 | Tek düğüm depolama | Yatay ölçek için paylaşımlı dosya sistemi gerekir | NFS/SMB ve çok düğüm testi |
 | AD/LDAP ve MFA yok | Yerel kimlik deposu kullanılıyor | `IIdentityProvider` bağdaştırıcısı |
+| Next.js rewrite hedefi derleme anında sabitlenir | `GECIT_API_URL` derlemede verilmelidir (Dockerfile bunu yapar) | — |
 | Docker Compose doğrulanmadı | Geliştirme ortamında Docker daemon yoktu. Yerel kip (`./run.sh`) tam test edildi. | Docker bulunan ortamda doğrulama |
 | SFTP `READ` ve `WRITE` istekleri oturum içinde sıralı işlenir | Tek oturumda paralel istek boru hattı sınırlı. Ölçümde 512 MB yükleme ve indirme yaklaşık 20 sn sürdü (yerel döngü). | Gerekirse handle bazlı eşzamanlılık |

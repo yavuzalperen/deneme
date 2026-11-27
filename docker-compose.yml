@@ -28,5 +28,9 @@ services:
       Gecit__Sandbox__BearerToken: "${GECIT_SANDBOX_TOKEN}"
     ports: ["8080:8080", "2222:2222"]
     volumes: [gecit-data:/data]
+  web:
+    build: { context: ., target: web }
+    depends_on: [gecit]
+    ports: ["3000:3000"]
 volumes:
   gecit-data: {}

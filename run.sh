@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Geçit MFT — single-command local environment.
 #   ./run.sh up      build + start SQL Server, legacy SFTP (OpenSSH :2223), partner SFTP (OpenSSH :2224),
-#                    legacy closer (:5080), test sandbox (:5090), Geçit (HTTP :8080, SFTP :2222)
+#                    legacy closer (:5080), test sandbox (:5090), Geçit (API :8080, SFTP :2222),
+#                    web UI — Next.js + Ant Design (:3000)
 #   ./run.sh test    run the end-to-end suite (OpenSSH sftp client) + unit tests
 #   ./run.sh demo    run the end-to-end suite only
 #   ./run.sh down    stop everything started by `up`
@@ -104,6 +105,17 @@ start_dotnet() { # NAME DLL ENV...
   ( cd "$ROOT"; env "$@" nohup dotnet "$dll" > "$D/logs/$name.log" 2>&1 & echo $! > "$PIDS/$name.pid" )
 }
 
+start_web() {
+  if ! command -v node >/dev/null; then echo "node not found: web UI (web/) skipped" >&2; return; fi
+  if [[ -f "$PIDS/web.pid" ]] && kill -0 "$(cat "$PIDS/web.pid")" 2>/dev/null; then echo "web already running"; return; fi
+  echo "building web UI (Next.js)"
+  ( cd "$ROOT/web"
+    [[ -d node_modules ]] || npm ci --no-audit --no-fund > "$D/logs/web-install.log" 2>&1
+    NEXT_TELEMETRY_DISABLED=1 npx next build > "$D/logs/web-build.log" 2>&1 ) || { tail -30 "$D/logs/web-build.log"; exit 1; }
+  ( cd "$ROOT/web"; GECIT_API_URL=http://127.0.0.1:8080 NEXT_TELEMETRY_DISABLED=1 nohup npx next start -p 3000 -H 127.0.0.1 > "$D/logs/web.log" 2>&1 & echo $! > "$PIDS/web.pid" )
+  wait_http http://127.0.0.1:3000/login 90
+}
+
 cmd_up() {
   ensure_secrets
   start_sql
@@ -122,12 +134,14 @@ cmd_up() {
   wait_http http://127.0.0.1:5080/health 60
   wait_http http://127.0.0.1:5090/health 60
   wait_http http://127.0.0.1:8080/health 120
+  start_web
   cmd_status
   cat <<EOF
 
 Geçit MFT is up.
-  Admin UI   : http://127.0.0.1:8080/admin/   (admin / Demo-Admin-2026!, approver / Demo-Approver-2026!  — demo values, Development only)
-  Portal     : http://127.0.0.1:8080/portal/
+  Admin UI   : http://127.0.0.1:3000/          (admin / Demo-Admin-2026!, approver / Demo-Approver-2026!  — demo values, Development only)
+  Portal     : http://127.0.0.1:3000/portal/
+  API        : http://127.0.0.1:8080/api/
   SFTP (new) : sftp -P 2222 <user>@127.0.0.1        host key $(curl -s http://127.0.0.1:8080/health | python3 -c 'import sys,json;print(json.load(sys.stdin)["hostKey"])')
   SFTP legacy: sftp -P 2223 <legacy_user>@127.0.0.1  (OpenSSH)
   SFTP partner: sftp -P 2224 partner_in@127.0.0.1    (OpenSSH)
@@ -136,6 +150,8 @@ EOF
 }
 
 cmd_down() {
+  [[ -f "$PIDS/web.pid" ]] && { pkill -P "$(cat "$PIDS/web.pid")" 2>/dev/null; kill "$(cat "$PIDS/web.pid")" 2>/dev/null; } || true
+  pkill -f "next-server" 2>/dev/null || true; rm -f "$PIDS/web.pid"
   for n in gecit closer sandbox; do
     [[ -f "$PIDS/$n.pid" ]] && kill "$(cat "$PIDS/$n.pid")" 2>/dev/null || true
     rm -f "$PIDS/$n.pid"
@@ -147,7 +163,7 @@ cmd_down() {
 }
 
 cmd_status() {
-  for c in "gecit http://127.0.0.1:8080/health" "closer http://127.0.0.1:5080/health" "sandbox http://127.0.0.1:5090/health"; do
+  for c in "gecit http://127.0.0.1:8080/health" "web http://127.0.0.1:3000/login" "closer http://127.0.0.1:5080/health" "sandbox http://127.0.0.1:5090/health"; do
     set -- $c; printf '%-8s %s\n' "$1" "$(curl -sf "$2" >/dev/null && echo up || echo DOWN)"
   done
   for p in "sftp-new 2222" "legacy 2223" "partner 2224" "mssql 1433"; do
@@ -169,6 +185,7 @@ case "${1:-up}" in
       Gecit__LegacyCloser__BearerToken="$GECIT_CLOSER_TOKEN" Gecit__LegacyCloser__HmacSecret="$GECIT_CLOSER_HMAC" \
       Gecit__Sandbox__BearerToken="$GECIT_SANDBOX_TOKEN" ${GECIT_EXTRA_ENV:-}
     wait_http http://127.0.0.1:8080/health 120 ;;
-  test) ensure_secrets; "$ROOT/e2e/run-all.sh"; GECIT_TEST_SQL="${GECIT_SQL:-Server=127.0.0.1,1433;Database=GecitUnitTests;User Id=sa;Password=$GECIT_SA_PASSWORD;TrustServerCertificate=True;Encrypt=False}" dotnet test "$ROOT/tests/Gecit.Tests" -c Release ;;
-  *) echo "usage: $0 up|down|status|test|demo|restart-gecit"; exit 2 ;;
+  test) ensure_secrets; "$ROOT/e2e/run-all.sh" && node "$ROOT/e2e/ui/ui-test.cjs" && GECIT_TEST_SQL="${GECIT_SQL:-Server=127.0.0.1,1433;Database=GecitUnitTests;User Id=sa;Password=$GECIT_SA_PASSWORD;TrustServerCertificate=True;Encrypt=False}" dotnet test "$ROOT/tests/Gecit.Tests" -c Release ;;
+  ui-test) ensure_secrets; node "$ROOT/e2e/ui/ui-test.cjs" ;;
+  *) echo "usage: $0 up|down|status|test|demo|ui-test|restart-gecit"; exit 2 ;;
 esac
