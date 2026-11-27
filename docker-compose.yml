@@ -1,0 +1,32 @@
+# Alternative to ./run.sh up for machines with Docker. Secrets come from .env (see .env.example).
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment: { ACCEPT_EULA: "Y", MSSQL_PID: Developer, MSSQL_SA_PASSWORD: "${GECIT_SA_PASSWORD}" }
+    ports: ["1433:1433"]
+  sandbox:
+    build: { context: ., target: sandbox }
+    environment: { Sandbox__BearerToken: "${GECIT_SANDBOX_TOKEN}" }
+    ports: ["5090:5090"]
+  legacy:
+    build: { context: ., target: legacy }
+    environment:
+      Closer__BearerToken: "${GECIT_CLOSER_TOKEN}"
+      Closer__HmacSecret: "${GECIT_CLOSER_HMAC}"
+      LEGACY_USERS: "${LEGACY_USERS:-}"
+    ports: ["2223:2223", "2224:2224", "5080:5080"]
+  gecit:
+    build: { context: ., target: server }
+    depends_on: [mssql, sandbox, legacy]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Gecit: "Server=mssql,1433;Database=Gecit;User Id=sa;Password=${GECIT_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      Gecit__LegacyCloser__BaseUrl: http://legacy:5080
+      Gecit__LegacyCloser__BearerToken: "${GECIT_CLOSER_TOKEN}"
+      Gecit__LegacyCloser__HmacSecret: "${GECIT_CLOSER_HMAC}"
+      Gecit__Sandbox__BaseUrl: http://sandbox:5090
+      Gecit__Sandbox__BearerToken: "${GECIT_SANDBOX_TOKEN}"
+    ports: ["8080:8080", "2222:2222"]
+    volumes: [gecit-data:/data]
+volumes:
+  gecit-data: {}

@@ -1,0 +1,9 @@
+data/
+bin/
+obj/
+*.user
+.vs/
+data/
+artifacts/
+e2e/out/
+.env

@@ -1,0 +1,29 @@
+{
+  "organizations": {
+    "LEG-ORG-01": {
+      "code": "ACMEMIG",
+      "name": "Acme Ornek Lojistik",
+      "rootFolder": "acmemig",
+      "cutoverMode": "PerUser"
+    },
+    "LEG-ORG-02": {
+      "code": "BETAMIG",
+      "name": "Beta Ornek Odeme",
+      "rootFolder": "betamig",
+      "cutoverMode": "PerOrganization"
+    }
+  },
+  "users": {
+    "mig_ali": "ali.acmemig",
+    "mig_ayse": "ayse.acmemig",
+    "mig_batch": "svc.acmemig.batch",
+    "mig_veli": "veli.betamig",
+    "mig_beta_svc": "svc.betamig"
+  },
+  "paths": {
+    "/home/acme": "/",
+    "/home/beta": "/"
+  },
+  "fileMode": "copy",
+  "prependSandboxScan": true
+}

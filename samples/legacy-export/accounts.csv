@@ -1,0 +1,8 @@
+legacy_username,org,kind,email,phone
+mig_ali,LEG-ORG-01,human,ali@acme-ornek.example,
+mig_ayse,LEG-ORG-01,human,ayse@acme-ornek.example,+905550000001
+mig_batch,LEG-ORG-01,service,,
+mig_veli,LEG-ORG-02,human,veli@beta-ornek.example,
+mig_beta_svc,LEG-ORG-02,service,,
+mig_ghost,LEG-ORG-99,human,ghost@ornek.example,
+mig_nocontact,LEG-ORG-02,human,,

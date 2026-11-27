@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Gecit.Core/Gecit.Core.csproj" />
+    <Project Path="src/Gecit.Migrate/Gecit.Migrate.csproj" />
+    <Project Path="src/Gecit.Server/Gecit.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Gecit.Tests/Gecit.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Gecit.FakeSandbox/Gecit.FakeSandbox.csproj" />
+    <Project Path="tools/Gecit.LegacyCloser/Gecit.LegacyCloser.csproj" />
+  </Folder>
+</Solution>

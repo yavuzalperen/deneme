@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geçit MFT Portal</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header><span class="brand">Geçit MFT <small>partner portalı</small></span><span class="who" id="who"></span><button class="small" id="logout" hidden>Çıkış</button></header>
+  <main id="main"></main>
+  <div id="toast"></div>
+  <script type="module">
+    import { $, esc, fmt, bytes, toast, http, table, formData } from '/assets/common.js';
+    const main = $('#main');
+    let path = '/';
+
+    function login() {
+      $('#logout').hidden = true; $('#who').textContent = '';
+      main.innerHTML = `<div class="card login"><h2>Giriş</h2><form id="lf">
+        <label>Kullanıcı adı<input name="username" autocomplete="username" required></label>
+        <label>Parola (ilk girişte geçici parola)<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary">Giriş</button></form></div>`;
+      $('#lf').onsubmit = async (e) => {
+        e.preventDefault();
+        try { const r = await http('POST', '/portal/api/login', formData(e.target)); r.mustChangePassword ? change(true) : files(); }
+        catch (x) { toast(x.message); }
+      };
+    }
+
+    function change(forced) {
+      main.innerHTML = `<div class="card login"><h2>${forced ? 'Yeni parola belirleyin' : 'Parola değiştir'}</h2>
+        ${forced ? '<p class="muted">İlk giriş veya süresi dolan parola: dosya erişimi parola değiştirildikten sonra açılır.</p>' : ''}
+        <form id="cf">${forced ? '' : '<label>Mevcut parola<input name="currentPassword" type="password" required></label>'}
+        <label>Yeni parola<input name="newPassword" type="password" autocomplete="new-password" required></label>
+        <label>Yeni parola (tekrar)<input name="confirm" type="password" autocomplete="new-password" required></label>
+        <button class="primary">Kaydet</button></form></div>`;
+      $('#cf').onsubmit = async (e) => {
+        e.preventDefault();
+        const o = formData(e.target);
+        if (o.newPassword !== o.confirm) return toast('Parolalar eşleşmiyor');
+        try { await http('POST', '/portal/api/change-password', { currentPassword: o.currentPassword, newPassword: o.newPassword }); toast('Parola değiştirildi'); files(); }
+        catch (x) { toast(x.message); }
+      };
+    }
+
+    async function files() {
+      let me;
+      try { me = await http('GET', '/portal/api/me'); } catch { return login(); }
+      $('#who').textContent = `${me.username} · ${me.organization}`; $('#logout').hidden = false;
+      if (me.mustChangePassword) return change(true);
+      main.innerHTML = `<div class="card"><p class="muted">Dosya erişimi kontrol ediliyor…</p></div>`;
+      let list;
+      try { list = await http('GET', `/portal/api/files?path=${encodeURIComponent(path)}`); }
+      catch (x) {
+        main.innerHTML = `<div class="banner ${x.status === 423 ? 'warn' : 'bad'}">${esc(x.message)}</div>
+          ${me.cutover ? `<div class="card">Geçiş durumu: <b>${esc(me.cutover.state)}</b> (tetik ${fmt(me.cutover.triggeredAt)})</div>` : ''}
+          <button id="again">Tekrar dene</button>`;
+        $('#again').onclick = files; return;
+      }
+      const up = path === '/' ? '' : `<a href="#" id="upd">↑ üst klasör</a>`;
+      main.innerHTML = `<div class="card"><h2 class="mono">${esc(path)}</h2>${up}
+        ${table([['Ad', f => f.isDir ? `<a href="#" data-dir="${esc(f.name)}">📁 ${esc(f.name)}</a>` : `<a href="/portal/api/download?path=${encodeURIComponent(path.replace(/\/$/, '') + '/' + f.name)}">${esc(f.name)}</a>`],
+          ['Boyut', f => f.isDir ? '' : bytes(f.size)], ['Değişiklik', f => fmt(f.modified)]], list)}
+        <h3>Yükle</h3><form class="inline" id="uf"><input type="file" name="file" required><button class="primary">Yükle</button></form>
+        <p><a href="#" id="chg">Parola değiştir</a></p></div>`;
+      main.querySelectorAll('[data-dir]').forEach(a => a.onclick = (e) => { e.preventDefault(); path = path.replace(/\/$/, '') + '/' + a.dataset.dir; files(); });
+      if (up) $('#upd').onclick = (e) => { e.preventDefault(); path = path.split('/').slice(0, -1).join('/') || '/'; files(); };
+      $('#chg').onclick = (e) => { e.preventDefault(); change(false); };
+      $('#uf').onsubmit = async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        try { const r = await http('POST', `/portal/api/upload?folder=${encodeURIComponent(path)}`, fd, true); toast(`Yüklendi · SHA-256 ${r.sha256}`); files(); }
+        catch (x) { toast(x.message); }
+      };
+    }
+    $('#logout').onclick = async () => { await http('POST', '/portal/api/logout'); login(); };
+    files();
+  </script>
+</body>
+</html>

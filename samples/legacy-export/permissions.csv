@@ -1,0 +1,9 @@
+legacy_username,path,perms
+org:LEG-ORG-01,/home/acme,List
+mig_ali,/home/acme/in,List;Read;Write
+mig_batch,/home/acme/in,List;Read;Write;Delete
+mig_batch,/home/acme/archive,List;Write
+mig_veli,/home/beta/out,List;Read
+org:LEG-ORG-02,/home/beta,List
+mig_ayse,/home/acme/in,List;Execute
+mig_ali,/opt/unmapped,List
