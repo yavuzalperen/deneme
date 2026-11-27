@@ -24,7 +24,7 @@ export default function DashboardPage() {
     <>
       <Typography.Title level={3} style={{ marginTop: 0 }}>Özet</Typography.Title>
       {data?.policy.isSample && (
-        <Alert type="error" showIcon style={{ marginBottom: 16 }} title={<>Etkin parola politikası <b>{data.policy.name}</b> bir örnek test profilidir. bankanın gerçek değerleri girilmelidir. <Link href="/password-policy">Politikaya git</Link></>} />
+        <Alert type="error" showIcon style={{ marginBottom: 16 }} title={<>Etkin parola politikası <b>{data.policy.name}</b> bir örnek test profilidir. Bankanın gerçek değerleri girilmelidir. <Link href="/password-policy">Politikaya git</Link></>} />
       )}
       <Row gutter={[16, 16]}>
         <Col xs={12} md={6}><Card loading={loading}><Statistic title="Kurum" value={orgs.length} /></Card></Col>
